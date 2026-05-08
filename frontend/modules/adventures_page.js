@@ -3,9 +3,11 @@ import config from "../conf/index.js";
 
 //Implementation to extract city from query params
 function getCityFromURL(search) {
-  // TODO: MODULE_ADVENTURES
-  // 1. Extract the city id from the URL's Query Param and return it
+  const params = new URLSearchParams(search);
 
+  const city = params.get("city");
+
+  return city;
 }
 
 //Implementation of fetch call with a paramterized input based on city
@@ -13,6 +15,17 @@ async function fetchAdventures(city) {
   // TODO: MODULE_ADVENTURES
   // 1. Fetch adventures using the Backend API and return the data
 
+  try {
+    const response = await fetch(
+      `${config.backendEndpoint}/adventures?city=${city}`
+    );
+
+    const data = await response.json();
+
+    return data;
+  } catch (error) {
+    return null;
+  }
 }
 
 //Implementation of DOM manipulation to add adventures for the given city from list of adventures
@@ -20,6 +33,38 @@ function addAdventureToDOM(adventures) {
   // TODO: MODULE_ADVENTURES
   // 1. Populate the Adventure Cards and insert those details into the DOM
 
+  const data = document.getElementById("data");
+
+  adventures.forEach((adventure) => {
+    const card = document.createElement("div");
+
+    card.className = "col-6 col-lg-3 mb-4";
+
+    card.innerHTML = `
+      <a id="${adventure.id}" href="detail/?adventure=${adventure.id}">
+        <div class="activity-card">
+          <img src="${adventure.image}" alt="${adventure.name}" />
+
+          <div class="category-banner">
+            ${adventure.category}
+          </div>
+
+          <div class="p-3">
+            <div class="d-flex justify-content-between">
+              <h5>${adventure.name}</h5>
+              <p>₹${adventure.costPerHead}</p>
+            </div>
+
+            <div class="d-flex justify-content-between">
+              <p>${adventure.duration} Hours</p>
+            </div>
+          </div>
+        </div>
+      </a>
+    `;
+
+    data.appendChild(card);
+  });
 }
 
 //Implementation of filtering by duration which takes in a list of adventures, the lower bound and upper bound of duration and returns a filtered list of adventures.
