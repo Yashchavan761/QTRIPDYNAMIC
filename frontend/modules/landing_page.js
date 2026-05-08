@@ -15,6 +15,15 @@ async function fetchCities() {
   // TODO: MODULE_CITIES
   // 1. Fetch cities using the Backend API and return the data
 
+  try {
+    const response = await fetch(`${config.backendEndpoint}/cities`);
+
+    const data = await response.json();
+
+    return data;
+  } catch (error) {
+    return null;
+  }
 }
 
 //Implementation of DOM manipulation to add cities
@@ -22,6 +31,25 @@ function addCityToDOM(id, city, description, image) {
   // TODO: MODULE_CITIES
   // 1. Populate the City details and insert those details into the DOM
 
+  const dataDiv = document.getElementById("data");
+
+  const colDiv = document.createElement("div");
+  colDiv.className = "col-6 col-lg-3 mb-4";
+  colDiv.id = id;
+
+  colDiv.innerHTML = `
+    <a href="pages/adventures/?city=${id}">
+      <div class="tile">
+        <img src="${image}" alt="${city}" />
+        <div class="tile-text text-center">
+          <h5>${city}</h5>
+          <p>${description}</p>
+        </div>
+      </div>
+    </a>
+  `;
+
+  dataDiv.appendChild(colDiv);
 }
 
 export { init, fetchCities, addCityToDOM };
