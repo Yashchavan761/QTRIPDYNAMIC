@@ -1,4 +1,4 @@
 
-const config = { backendEndpoint: "http://13.203.70.157:8082" };
+const config = { backendEndpoint: "http://13.234.34.158:8082" };
 
 export default config;
