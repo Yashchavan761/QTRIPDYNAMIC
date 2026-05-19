@@ -126,7 +126,7 @@
             addBootstrapPhotoGallery(adventureDetails.images);
             conditionalRenderingOfReservationPanel(adventureDetails);
             captureFormSubmit(adventureDetails);
-            showBannerIfAlreadyReserved(adventureDetails);
+            showBannerIfAlreadyReserved(adventureDetails.reserved);
             function onPersonsChange(event) {
                 calculateReservationCostAndUpdateDOM(
                     adventureDetails,
